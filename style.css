@@ -1,0 +1,89 @@
+/* Pseudoclass */
+a {
+  text-decoration: none;
+}
+
+a:hover,
+a:focus {
+  color: darkorange;
+  outline: none;
+}
+
+a:focus {
+  box-shadow: 0 0 0 3px rgba(0, 120, 215, 0.2);
+}
+
+.items li:nth-child(odd) {
+  background-color: rgb(198, 247, 231);
+}
+
+.items li:nth-child(even) {
+  background-color: rgb(247, 198, 198);
+}
+
+.items li:nth-child(3n) {
+  background-color: rgb(207, 198, 247);
+}
+
+/* Pseudo element */
+
+.btn {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.btn::before {
+  content: '💽';
+  font-size: 1.5em;
+}
+
+/* Animate underline using ::after */
+
+a {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background-color: darkorange;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 500ms ease;
+}
+
+a:hover::after,
+a:focus::after {
+  transform: scaleX(1);
+}
+
+.lead::first-letter{
+  font-size: 2rem;
+  font-weight: 700;
+  margin-right: 6px;
+  float: left;
+  line-height: 1;
+}
+
+.lead::first-line{
+  color:#444;
+  font-style: italic;
+}
+
+
+::selection {
+  background: #ffea70;
+  color: red;
+}
+
+input::placeholder{
+  color: #ff9c9c;
+  font-style: italic;
+}
